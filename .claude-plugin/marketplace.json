@@ -1,0 +1,16 @@
+{
+  "name": "nbits",
+  "owner": {
+    "name": "NBits"
+  },
+  "plugins": [
+    {
+      "name": "nbnote",
+      "description": "NBNote-Notizen lesen und bearbeiten, Diagramme zeichnen und die lokale App steuern.",
+      "source": "./plugins/nbnote"
+    }
+  ],
+  "metadata": {
+    "description": "Lokale Integrationen für NBits-Anwendungen."
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "nbnote": {
+      "command": "nbnote",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}

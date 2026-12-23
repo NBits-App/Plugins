@@ -1,0 +1,26 @@
+{
+  "name": "nbnote",
+  "version": "0.1.0",
+  "description": "NBNote-Notizen lesen und bearbeiten, Diagramme zeichnen und die lokale App steuern.",
+  "author": {
+    "name": "NBits",
+    "url": "https://github.com/NBits-App"
+  },
+  "repository": "https://github.com/NBits-App/Plugins",
+  "keywords": [
+    "nbnote",
+    "canvas",
+    "diagrams",
+    "pdf",
+    "notes"
+  ],
+  "mcpServers": {
+    "nbnote": {
+      "type": "stdio",
+      "command": "nbnote",
+      "args": [
+        "mcp"
+      ]
+    }
+  }
+}
