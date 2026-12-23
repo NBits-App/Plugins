@@ -32,13 +32,13 @@ def probe(executable):
     replies = [json.loads(line) for line in result.stdout.splitlines() if line.strip()]
     results = {r["id"]: r["result"] for r in replies if "id" in r}
     if results[1]["serverInfo"]["name"] != "nbnote":
-        raise ValueError("Unerwarteter Server")
+        raise ValueError("Unexpected server")
     if not any(t["name"] == "nbnote" for t in results[2]["tools"]):
-        raise ValueError("Werkzeug nbnote fehlt")
+        raise ValueError("Missing nbnote tool")
     if results[3].get("isError") or not any(
         "inspect" in part.get("text", "") for part in results[3]["content"]
     ):
-        raise ValueError("NBNote-Hilfe nicht abrufbar")
+        raise ValueError("Could not retrieve NBNote help")
 
 
 def local_server(files, executable):
@@ -50,7 +50,7 @@ def local_server(files, executable):
     if not interpreter:
         interpreter = "python" if sys.platform == "win32" else "python3"
         if not shutil.which(interpreter):
-            raise ValueError("Python nicht im PATH. Stattdessen direkt MCP einrichten.")
+            raise ValueError("Python is missing from PATH. Configure MCP directly.")
     launcher = (
         "import os, subprocess, sys\n"
         f"command = [{str(executable)!r}, 'mcp']\n"
@@ -69,7 +69,7 @@ def prepare(executable, destination):
         config = json.loads(files[path])
         server = config["mcpServers"]["nbnote"]
         if server["args"] != ["mcp"]:
-            raise ValueError(f"Unerwartete Startargumente in {path}")
+            raise ValueError(f"Unexpected launch arguments in {path}")
         if path.name == "mcp.json":
             config["mcpServers"]["nbnote"] = local_server(files, executable)
         else:
@@ -80,7 +80,7 @@ def prepare(executable, destination):
         if all((destination / p).is_file() and (destination / p).read_bytes() == data
                for p, data in files.items()):
             return
-        raise ValueError("Ziel ist bereits belegt. Einen neuen Ordnernamen wählen.")
+        raise ValueError("Destination already exists. Choose a new directory.")
     destination.mkdir(parents=True)
     for path, data in files.items():
         target = destination / path
@@ -91,25 +91,25 @@ def prepare(executable, destination):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--exe", help="Vertrauenswürdige NBNote-CLI (Standard: nbnote im PATH)")
-    parser.add_argument("--output", type=Path, help="Neuer lokaler Katalog, sonst nur prüfen")
+    parser.add_argument("--exe", help="Path to the trusted NBNote CLI (defaults to nbnote on PATH)")
+    parser.add_argument("--output", type=Path, help="Create a local marketplace in a new directory. Omit to check the server only.")
     args = parser.parse_args()
     binary = args.exe or shutil.which("nbnote")
     if not binary:
-        parser.error("NBNote fehlt im PATH. Mit --exe den vollständigen Pfad angeben.")
+        parser.error("NBNote is missing from PATH. Use --exe with the full path.")
     executable = Path(binary).expanduser().resolve(strict=True)
     if executable.name.lower() not in ("nbnote.exe", "nbnote"):
-        parser.error("Die CLI nbnote oder nbnote.exe angeben.")
+        parser.error("Specify the nbnote or nbnote.exe CLI.")
     probe(executable)
     print("MCP OK: initialize, tools/list, nbnote help inspect")
     if args.output:
         destination = args.output.expanduser().resolve()
         prepare(executable, destination)
-        print(f"Lokaler Katalog: {destination}")
+        print(f"Local marketplace: {destination}")
 
 
 if __name__ == "__main__":
     try:
         main()
     except (OSError, ValueError, KeyError, TypeError, subprocess.SubprocessError) as error:
-        sys.exit(f"Einrichtung fehlgeschlagen: {error}")
+        sys.exit(f"Setup failed: {error}")

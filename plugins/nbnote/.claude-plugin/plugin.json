@@ -1,7 +1,7 @@
 {
   "name": "nbnote",
-  "version": "0.1.0",
-  "description": "NBNote-Notizen lesen und bearbeiten, Diagramme zeichnen und die lokale App steuern.",
+  "version": "0.1.1",
+  "description": "Read and edit NBNote notes, draw diagrams, and control the local app.",
   "author": {
     "name": "NBits",
     "url": "https://github.com/NBits-App"

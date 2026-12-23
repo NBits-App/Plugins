@@ -1,14 +1,18 @@
 # NBNote
 
-Bearbeite die aktuelle Auswahl, stelle Fragen zu handschriftlichen Notizen oder zeichne ein Diagramm. Das Plugin nutzt die lokal installierte NBNote-CLI über `nbnote mcp`. Der Skill erklärt die Arbeit mit der geöffneten Notiz.
+Use your local agent to explain handwriting, edit a selection, or draw a diagram. The plugin starts the installed NBNote CLI with `nbnote mcp`. The included skill guides the agent through working with the open note.
 
-Starte NBNote, markiere einen Bereich und frage „Was steht in meiner NBNote-Auswahl?“ Vergleiche bei der ersten Kopplung den Code im Augenmenü des gewünschten Fensters. Unter **Einstellungen → Allgemein → KI-Agenten dürfen** kannst du Rechte entziehen. Notizinhalte und Bilder, die der Agent abruft, können an seinen Modellanbieter gelangen.
-
-Die [Installationsanleitung](https://github.com/NBits-App/Plugins#installation) enthält auch die Einrichtung ohne Plugin.
-
-Direkt in Claude Code bei vorhandenem GitHub-Zugriff und CLI im PATH:
+See the [installation guide](https://github.com/NBits-App/Plugins#installation) for supported clients and setup without a plugin. If Claude Code has GitHub access and the CLI is on PATH, you can install directly in chat.
 
 ```text
 /plugin marketplace add NBits-App/Plugins
 /plugin install nbnote@nbits
 ```
+
+Open NBNote, select an area, and try this prompt.
+
+```text
+What does my NBNote selection say?
+```
+
+When pairing, verify the code in the eye menu of the intended window. Review agent permissions in **Settings → General**. Your client may send retrieved note contents and images to its model provider.

@@ -6,11 +6,11 @@
   "plugins": [
     {
       "name": "nbnote",
-      "description": "NBNote-Notizen lesen und bearbeiten, Diagramme zeichnen und die lokale App steuern.",
+      "description": "Read and edit NBNote notes, draw diagrams, and control the local app.",
       "source": "./plugins/nbnote"
     }
   ],
   "metadata": {
-    "description": "Lokale Integrationen für NBits-Anwendungen."
+    "description": "Local integrations for NBits apps."
   }
 }

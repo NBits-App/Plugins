@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "nbnote",
-  "version": "0.1.0",
-  "description": "NBNote-Notizen lesen und bearbeiten, Diagramme zeichnen und die lokale App steuern.",
+  "version": "0.1.1",
+  "description": "Read and edit NBNote notes, draw diagrams, and control the local app.",
   "author": {
     "name": "NBits",
     "url": "https://github.com/NBits-App"
@@ -22,14 +22,14 @@
         "displayName": "NBNote",
         "developerName": "NBits",
         "category": "Productivity",
-        "shortDescription": "NBNote-Notizen lesen und bearbeiten, Diagramme zeichnen und die lokale App steuern.",
+        "shortDescription": "Read and edit NBNote notes, draw diagrams, and control the local app.",
         "capabilities": [
           "Read",
           "Write"
         ],
         "defaultPrompt": [
-          "Erkläre mir die Auswahl in meiner aktuellen NBNote-Notiz.",
-          "Ergänze unter dem markierten Diagramm in NBNote eine Legende."
+          "Explain the selection in my current NBNote note.",
+          "Add a legend below the selected diagram in NBNote."
         ]
       }
     }
