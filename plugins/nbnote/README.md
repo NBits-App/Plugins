@@ -9,5 +9,6 @@ Die [Installationsanleitung](https://github.com/NBits-App/Plugins#installation) 
 Direkt in Claude Code bei vorhandenem GitHub-Zugriff und CLI im PATH:
 
 ```text
-/plugin install nbnote --marketplace NBits-App/Plugins
+/plugin marketplace add NBits-App/Plugins
+/plugin install nbnote@nbits
 ```
