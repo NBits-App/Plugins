@@ -1,6 +1,6 @@
 {
   "name": "nbnote",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Read and edit NBNote notes, draw diagrams, and control the local app.",
   "author": {
     "name": "NBits",

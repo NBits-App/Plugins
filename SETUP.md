@@ -71,7 +71,7 @@ Use the first option supported by the client.
 
 Check the client's plugin, MCP, or skill list. Call the `nbnote` tool with `{"args":["help","inspect"]}` or run `nbnote help inspect` for CLI-only access. The optional command `python tools/prepare.py --exe "<CLI path>"` checks the server separately. It cannot confirm that the client loaded it.
 
-Do not open, read, or edit notes, change permissions, or pair a window during setup. On the first real request, ask the user to verify the pairing code under the eye icon in the intended NBNote window.
+Do not open, read, or edit notes, change permissions, or pair a window during setup. On the first real request, ask the user to approve the request in the intended NBNote window. Reuse that pairing for the session.
 
 Report what was installed, what the client loaded, and any remaining action. Clean up only incomplete entries you created.
 

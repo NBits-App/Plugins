@@ -50,6 +50,6 @@ Select a sketch or diagram in NBNote, then ask in a new local chat.
 Explain my selection in NBNote.
 ```
 
-On first use, check the pairing code under the eye icon in the NBNote window you want to share. Approve only if the codes match.
+On first use, approve the request in your NBNote window. Use the eye menu to revoke access.
 
 Manage agent access in **Settings → General**. Your client may send note text and images to its model provider.

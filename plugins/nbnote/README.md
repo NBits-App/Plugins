@@ -8,4 +8,4 @@ Ask your agent to explain handwriting, draw a diagram, or edit the selection in 
 Explain my selection in NBNote.
 ```
 
-Check the pairing code under the eye icon in the intended window before approving access.
+Approve the request in your NBNote window. Use the eye menu to revoke access.
